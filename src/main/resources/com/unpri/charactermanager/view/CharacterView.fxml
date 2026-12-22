@@ -7,13 +7,15 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.unpri.charactermanager.view.CharacterController"
-            prefWidth="760" prefHeight="460">
+            prefWidth="860" prefHeight="460">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12">
             <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
             <Label text="Character Manager" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
             <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Filter role:"/>
+            <ComboBox fx:id="filterCombo" onAction="#handleFilter"/>
             <Label fx:id="countLabel" text="0 karakter"/>
         </HBox>
     </top>
@@ -23,8 +25,12 @@
             <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
             <Label text="Tambah Karakter" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
 
-            <Label text="Nama:"/>
-            <TextField fx:id="nameField" onAction="#handleSave"/>
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Nama:"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="nameCounter" text="0/20"/>
+            </HBox>
+            <TextField fx:id="nameField" onAction="#handleSave" onKeyPressed="#handleNameKey"/>
 
             <Label text="Role:"/>
             <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
@@ -35,12 +41,14 @@
             <Label fx:id="messageLabel" text=" " wrapText="true"/>
 
             <HBox spacing="8">
-                <Button text="Simpan" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleSave"/>
-                <Button text="Reset" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#handleReset"/>
+                <Button fx:id="saveButton" text="Simpan" maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS" onAction="#handleSave"/>
+                <Button text="Reset" maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS" onAction="#handleReset"/>
             </HBox>
 
-            <Separator/>
-            <CheckBox fx:id="mageOnlyCheck" text="Tampilkan hanya MAGE" onAction="#handleFilter"/>
+            <Button fx:id="deleteButton" text="Hapus" maxWidth="Infinity"
+                    onAction="#handleDelete" disable="true"/>
         </VBox>
     </left>
 
